@@ -1,0 +1,48 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  application:
+    name: tenant-ai-support-bot
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tenantbot}
+    username: ${DB_USERNAME:tenantbot}
+    password: ${DB_PASSWORD:tenantbot}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  sql:
+    init:
+      mode: always
+ai:
+  base-url: ${AI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+  api-key: ${AI_API_KEY:}
+  chat-model: ${AI_CHAT_MODEL:gemini-3.5-flash-lite}
+  embedding-model: ${AI_EMBEDDING_MODEL:gemini-embedding-001}
+rag:
+  min-similarity: ${RAG_MIN_SIMILARITY:0}
+  top-k: ${RAG_TOP_K:5}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  session:
+    cookie-secure: ${APP_COOKIE_SECURE:false}
+    lifetime-days: ${APP_SESSION_DAYS:7}
+
+  rate-limit:
+    chat-per-minute: ${CHAT_RATE_LIMIT_PER_MINUTE:30}
+
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  cors:
+    # Local default is permissive; deployments should set explicit comma-separated origins.
+    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:*}
+
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY:}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+  pro-price-id: ${STRIPE_PRO_PRICE_ID:}

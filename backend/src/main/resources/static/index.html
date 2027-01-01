@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="TenantBot answers your visitors' questions from your own documents, names the file it used, and says I don't know when the answer isn't there.">
+  <title>TenantBot: support answers that point to your documents</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310152b'/%3E%3Crect x='7' y='13' width='18' height='6' fill='%23ffd23f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <section class="hero" id="hero">
+    <header class="nav">
+      <a class="brand" href="#hero" aria-label="TenantBot home"><span class="brand-mark" aria-hidden="true"></span>TenantBot</a>
+      <nav class="nav-links" aria-label="Primary"><a href="#how">How it works</a><a href="#setupPanel" data-auth-tab="login">Sign in</a><a class="btn btn-ink btn-sm" href="#setupPanel" data-auth-tab="register">Create workspace</a></nav>
+    </header>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Answers your visitors can <em>trace back</em> to a page.</h1>
+        <p class="lead">Upload your PDFs and notices. TenantBot replies from those files only, names the file it used, and says "I don't know" when the answer isn't there.</p>
+        <div class="hero-actions"><a class="btn btn-ink" href="#setupPanel" data-auth-tab="register">Create a workspace</a><a class="btn btn-line" href="#setupPanel" data-auth-tab="login">Sign in</a></div>
+        <p class="fineprint">The free plan includes 1 document and 100 questions a month.</p>
+      </div>
+      <div class="demo" role="img" aria-label="Example: a question answered from a highlighted line in a PDF, and a question the documents cannot answer">
+        <div class="sheet">
+          <div class="sheet-tab">Placement Policy 2027.pdf</div>
+          <p>Students are eligible to register for campus drives when they hold <mark>a CGPA of 6.5 or above and have no active backlogs</mark> on the day of registration.</p>
+          <p>Registration closes 48 hours before each drive. Late requests are not accepted.</p>
+        </div>
+        <div class="exchange">
+          <div class="bubble q">I have 6.8 CGPA and one active backlog. Can I register?</div>
+          <div class="bubble a">Not yet. You need no active backlogs on the day of registration.<span class="src">Source: Placement Policy 2027.pdf</span></div>
+          <div class="bubble q">Is there a drive this Sunday?</div>
+          <div class="bubble a unknown">I don't know based on the uploaded documents.</div>
+        </div>
+        <p class="demo-note">Example conversation. Your answers come from your own files.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>From upload to live widget</h2>
+    <ol class="steps">
+      <li><span class="step-n">1</span><div><strong>Add your documents</strong><p>Upload PDF or TXT files up to 10 MB. TenantBot splits them into searchable passages.</p></div></li>
+      <li><span class="step-n">2</span><div><strong>Test the answers</strong><p>Ask questions in the dashboard. Every answer lists the files it came from.</p></div></li>
+      <li><span class="step-n">3</span><div><strong>Paste one script tag</strong><p>Add it to your site. Rotate the key any time to switch the old one off.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="setupPanel" class="auth-section">
+    <div class="auth-intro"><h2>Open your workspace</h2><p>Create an account to start uploading documents, or sign in to continue where you left off.</p></div>
+    <div class="auth-card"><div class="auth-tabs"><button id="showRegisterBtn" class="tab active" type="button">Create account</button><button id="showLoginBtn" class="tab" type="button">Sign in</button></div>
+      <form id="registerForm"><label>Workspace name<input name="name" placeholder="Placement Cell" required maxlength="160"></label><label>Admin email<input name="email" type="email" placeholder="you@college.edu" required autocomplete="username"></label><label>Password<input name="password" type="password" placeholder="At least 10 characters" minlength="10" maxlength="72" required autocomplete="new-password"></label><button class="btn btn-ink" type="submit">Create workspace</button><p id="registerError" class="error-text" role="alert"></p></form>
+      <form id="loginForm" class="hidden"><label>Admin email<input name="email" type="email" placeholder="you@college.edu" required autocomplete="username"></label><label>Password<input name="password" type="password" placeholder="Your password" required autocomplete="current-password"></label><button class="btn btn-ink" type="submit">Sign in</button><p id="loginError" class="error-text" role="alert"></p></form>
+    </div>
+  </section>
+</main>
+
+<section id="keyPanel" class="key-panel hidden">
+  <div class="key-card"><h2>Your workspace is ready</h2><p>This widget key is shown once. Copy it now and keep it until you embed the widget. If you lose it, rotate it from the dashboard.</p>
+  <div class="key-row"><code id="newApiKey"></code><button id="copyKeyBtn" class="btn btn-line btn-sm" type="button">Copy key</button></div>
+  <button id="continueBtn" class="btn btn-ink" type="button">Continue to dashboard</button></div>
+</section>
+
+<section id="dashboardPanel" class="dash hidden">
+  <aside class="side">
+    <a class="brand" href="#dashboardPanel"><span class="brand-mark" aria-hidden="true"></span>TenantBot</a>
+    <nav class="side-nav" aria-label="Dashboard"><a href="#dashboardPanel">Overview</a><a href="#knowledge">Documents</a><a href="#playground">Test assistant</a><a href="#activity">Conversations</a><a href="#installation">Embed widget</a><a href="#billing">Plan and billing</a></nav>
+    <div class="side-foot"><div class="side-user"><span class="side-label">Signed in to</span><strong id="workspaceTopName">Your workspace</strong><span class="plan-pill" id="sidebarPlanName">FREE PLAN</span></div><button id="disconnectBtn" class="btn btn-line btn-sm hidden" type="button">Sign out</button></div>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-head"><div><h2><span id="workspaceTitle">your assistant</span></h2><p>Documents, conversations and usage for this workspace.</p></div><span class="plan-pill plan-pill-main">FREE PLAN</span></header>
+    <div class="ledger">
+      <div class="cell"><span class="cell-label">Documents</span><div class="cell-value" id="documentCount">-</div><span class="cell-foot">in your knowledge base</span></div>
+      <div class="cell"><span class="cell-label">Questions asked</span><div class="cell-value" id="questionCount">-</div><span class="cell-foot">all time</span></div>
+      <div class="cell"><span class="cell-label">Used this month</span><div class="cell-value" id="usageNumbers">-</div><div class="usage-track"><div id="usageBar" class="usage-fill"></div></div><span class="cell-foot" id="usageRemaining">monthly usage</span></div>
+      <div class="cell" id="billing"><span class="cell-label">Plan</span><div class="cell-value cell-plan" id="usagePlan">FREE PLAN</div><span class="cell-foot" id="billingStatus">Manage your subscription</span><span id="billingDescription" class="hidden"></span><div class="cell-actions"><button id="upgradeBtn" class="btn btn-ink btn-sm" type="button">Upgrade to PRO</button><button id="manageBillingBtn" class="btn btn-line btn-sm hidden" type="button">Manage subscription</button></div></div>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <section id="knowledge" class="panel"><div class="panel-head"><div><h3>Documents</h3><p>The files your assistant answers from.</p></div><button id="refreshDocsBtn" class="link-btn" type="button">Refresh</button></div>
+          <form id="uploadForm" class="upload"><input id="fileInput" type="file" accept=".pdf,.txt,application/pdf,text/plain" required aria-label="Choose a PDF or TXT file"><button class="btn btn-ink btn-sm" type="submit">Upload document</button><span class="hint">PDF or TXT, up to 10 MB</span><p id="uploadStatus" class="status-text" role="status"></p></form>
+          <div id="documentsList" class="documents-list"><div class="empty-state">No documents yet. Upload a PDF or TXT file to teach your assistant.</div></div></section>
+        <section id="activity" class="panel"><div class="panel-head"><div><h3>Recent conversations</h3><p>The latest questions. Ones the documents could not answer are flagged.</p></div></div><div id="historyList" class="history-list"><div class="empty-state">No conversations yet. Ask a question in the test panel.</div></div></section>
+      </div>
+      <div class="col">
+        <section id="playground" class="panel panel-chat"><div class="panel-head"><div><h3>Test your assistant</h3><p>Ask something your documents can answer.</p></div></div>
+          <div id="chatMessages" class="chat-messages"><div class="chat-intro"><span class="bot-avatar" aria-hidden="true">T</span><div><strong>Ready when you are.</strong><p>Upload a document, then ask a question about it.</p></div></div></div>
+          <form id="chatForm" class="chat-form"><input id="questionInput" placeholder="Ask a question" required autocomplete="off" aria-label="Question"><button class="btn btn-ink btn-sm" type="submit">Send</button></form></section>
+        <section id="installation" class="panel"><div class="panel-head"><div><h3>Embed your assistant</h3><p>Add this script tag to any page on your website.</p></div></div>
+          <code id="embedSnippet" class="snippet"></code>
+          <div class="snippet-actions"><button id="copySnippetBtn" class="btn btn-line btn-sm" type="button">Copy snippet</button><button id="rotateKeyBtn" class="btn btn-line btn-sm" type="button">Rotate widget key</button></div>
+          <p id="keyStatus" class="status-text" role="status">Rotating the key switches the old key off immediately.</p></section>
+      </div>
+    </div>
+    <section class="usage-detail hidden"><strong id="chunkCount">-</strong><p id="usageCaption"></p></section>
+  </div>
+</section>
+<footer class="site-footer">TenantBot. Private AI support for every tenant.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
