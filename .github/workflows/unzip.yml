@@ -1,0 +1,25 @@
+name: Extract project zip
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/unzip.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -q TenantBot-v6.2-evergreen.zip -d /tmp/x
+          rsync -a --exclude=.env --exclude=GITHUB_UPLOAD.md --exclude=.github /tmp/x/TenantBot-v6.2/ ./
+          rm TenantBot-v6.2-evergreen.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add TenantBot v6.2"
+          git push
