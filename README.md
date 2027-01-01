@@ -4,7 +4,7 @@
 
 TenantBot is a portfolio MVP exploring a practical LLM product: customer workspaces upload their own knowledge documents, embeddings are stored in PostgreSQL/pgvector, and an assistant answers questions using retrieved context.
 
-> **Status:** The project owner has confirmed the Docker Compose application runs locally. The v6.2 source release is currently stored in this repository as a ZIP archive. A full clean-environment CI, integration, AI evaluation and security test matrix has not yet been documented as passing. This is an MVP, not production-certified software.
+> **Status:** The project owner has confirmed the Docker Compose application runs locally. The source code is now published directly in this repository. A full clean-environment CI, integration, AI evaluation and security test matrix has not yet been documented as passing. This is an MVP, not production-certified software.
 
 ## What it demonstrates
 
@@ -55,21 +55,19 @@ Spring Boot REST API
 
 **Prerequisites:** Docker Desktop / Docker Engine with Compose and a Gemini API key.
 
-1. Clone this repository:
+1. Clone the repository:
    ```bash
    git clone https://github.com/jahnavi-gajjala/tenant-ai.git
    cd tenant-ai
    ```
-2. Download and extract `TenantBot-v6.2-evergreen.zip` from this repository.
-3. Enter the extracted `TenantBot-v6.2` directory.
-4. Copy `.env.example` to `.env` and set `AI_API_KEY`. Never commit the real `.env`.
-5. Start the stack:
+2. Copy `.env.example` to `.env` and set `AI_API_KEY`. Add Stripe test credentials only if you want to test billing. Never commit the real `.env`.
+3. Start the stack:
    ```bash
    docker compose up --build
    ```
-6. Open [http://localhost:8080](http://localhost:8080), register a workspace, upload a PDF/TXT document and test a question in the dashboard playground.
+4. Open [http://localhost:8080](http://localhost:8080), register a workspace, upload a PDF/TXT document and test a question in the dashboard playground.
 
-The archive includes [Windows + VS Code Docker instructions](TenantBot-v6.2/RUN_WITH_DOCKER_VSCODE.md), detailed API documentation, configuration notes and release notes.
+For Windows + VS Code steps, see [RUN_WITH_DOCKER_VSCODE.md](RUN_WITH_DOCKER_VSCODE.md).
 
 ## API highlights
 
@@ -86,6 +84,8 @@ The archive includes [Windows + VS Code Docker instructions](TenantBot-v6.2/RUN_
 | POST | `/api/v1/webhooks/stripe` | Handle signed Stripe events |
 | GET | `/actuator/health` | Health check |
 
+See the backend controllers for the complete API contract and request models.
+
 ## Engineering choices
 
 - **Tenant filter is part of retrieval:** vector similarity alone is not an authorization boundary; retrieval also filters by workspace.
@@ -96,7 +96,7 @@ The archive includes [Windows + VS Code Docker instructions](TenantBot-v6.2/RUN_
 
 ## Verification and honest limitations
 
-The project owner has confirmed local Docker startup. The v6.2 archive includes unit tests for chunking, RAG fallback and usage-reservation release. The following still need explicit verification in CI or a clean environment: full Maven build, PostgreSQL/pgvector integration tests, cross-tenant isolation tests, AI-provider evaluation, Stripe test-mode lifecycle tests and deployed-browser testing.
+The project owner has confirmed local Docker startup. The repository includes unit tests for chunking, RAG fallback and usage-reservation release. The GitHub Actions archive-extraction workflow completed successfully and published the source tree. The following still need explicit verification in CI or a clean environment: full Maven build, PostgreSQL/pgvector integration tests, cross-tenant isolation tests, AI-provider evaluation, Stripe test-mode lifecycle tests and deployed-browser testing.
 
 Known MVP gaps:
 - PDF and TXT only; no DOCX, OCR or bulk ingestion.
@@ -109,9 +109,15 @@ Known MVP gaps:
 
 Do not use real customer data or live payment credentials until the security and operational work is completed.
 
-## Source release
+## Repository structure
 
-`TenantBot-v6.2-evergreen.zip` contains the backend, static dashboard, embeddable widget, Docker configuration, tests, environment template and detailed documentation.
+- `backend/` — Spring Boot API, services, persistence schema and unit tests.
+- `backend/src/main/resources/static/` — dashboard UI and served widget script.
+- `widget/` — standalone embeddable widget source.
+- `docker-compose.yml` and `Dockerfile` — local container setup.
+- `.env.example` — configuration template without live secrets.
+- `.github/workflows/` — GitHub Actions workflows.
+- `RELEASE_NOTES_v6.2.md` — release notes.
 
 ## Author
 
