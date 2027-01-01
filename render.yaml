@@ -1,0 +1,53 @@
+databases:
+  - name: tenantbot-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: 16
+    databaseName: tenantbot_db
+    user: tenantbot_db_user
+
+services:
+  - type: web
+    name: tenantbot-jahnavi
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: tenantbot-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: tenantbot-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: tenantbot-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: tenantbot-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: tenantbot-db
+          property: password
+      - key: DB_URL
+        value: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}"
+      - key: PORT
+        value: "8080"
+      - key: APP_COOKIE_SECURE
+        value: "true"
+      - key: APP_BASE_URL
+        value: "https://tenantbot-jahnavi.onrender.com"
+      - key: APP_CORS_ALLOWED_ORIGIN_PATTERNS
+        value: "*"
+      - key: RAG_TOP_K
+        value: "5"
+      - key: CHAT_RATE_LIMIT_PER_MINUTE
+        value: "30"
